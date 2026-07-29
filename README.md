@@ -58,7 +58,7 @@ The system combines a **Spring Boot backend** for authentication, business logic
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 ## Backend
 - Java 21
