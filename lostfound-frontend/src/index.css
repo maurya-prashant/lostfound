@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Reset default browser spacing */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Better box model */
+* {
+  box-sizing: border-box;
+}

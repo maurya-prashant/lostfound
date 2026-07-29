@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Lost and Found</title>
+  <defs>
+    <linearGradient id="bg" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ef4444" />
+      <stop offset="1" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="ring" x1="20" y1="20" x2="45" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#ffe7c2" />
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="52" height="52" rx="18" fill="url(#bg)" />
+  <circle cx="29" cy="28" r="11" fill="none" stroke="url(#ring)" stroke-width="5" />
+  <path
+    d="M38.5 37.5L47 46"
+    fill="none"
+    stroke="#fff7ed"
+    stroke-linecap="round"
+    stroke-width="5"
+  />
+  <circle cx="29" cy="28" r="3" fill="#fff7ed" opacity="0.95" />
+</svg>

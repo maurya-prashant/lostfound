@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account - Lost & Found</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page" id="page-register">
+    <div class="min-vh-100 bg-auth-radial px-4 py-8 sm:px-6 lg:px-8">
+      <div class="mx-auto d-flex min-vh-100 w-100 align-items-center" style="max-width:72rem">
+        <div class="row w-100 gx-lg-5 gy-8 align-items-center">
+          <div class="col-lg-7 hide-mobile">
+            <p class="text-sm fw-semibold uppercase tracking-widest text-danger">Lost and Found</p>
+            <h1 class="h2 fw-bold text-gray-900 mt-4" style="font-size:clamp(2.5rem,5vw,4rem);line-height:.95;max-width:38rem">
+              Recover what matters with a calmer, smarter workflow.
+            </h1>
+            <p class="mt-4 text-muted lh-lg" style="font-size:1.125rem;max-width:36rem">
+              Sign in to manage reports, review matches, and reconnect lost items with their owners from one place.
+            </p>
+            <div class="row g-4 mt-4" style="max-width:38rem">
+              <div class="col-sm-4">
+                <div class="rounded-3xl border p-4 text-center" style="border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.8);backdrop-filter:blur(8px)">
+                  <p class="display-6 fw-bold text-danger mb-1">98%</p>
+                  <p class="text-sm text-muted mb-0">match confidence</p>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="rounded-3xl border p-4 text-center" style="border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.8);backdrop-filter:blur(8px)">
+                  <p class="display-6 fw-bold text-danger mb-1">&lt;2m</p>
+                  <p class="text-sm text-muted mb-0">average first result</p>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="rounded-3xl border p-4 text-center" style="border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.8);backdrop-filter:blur(8px)">
+                  <p class="display-6 fw-bold text-danger mb-1">10K+</p>
+                  <p class="text-sm text-muted mb-0">items reunited</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 mx-auto" style="max-width:28rem">
+            <div class="text-center mb-4 mb-md-5">
+              <button class="bg-transparent border-0 fs-2 fw-bold" style="background:none!important" data-nav="/" onclick="window.LostFound.navigateTo('/')">Lost&Found</button>
+              <p class="text-muted mt-2">Create your account</p>
+            </div>
+            <div class="rounded-3xl border p-4 shadow-sm backdrop-blur" style="border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.85);box-shadow:0 28px 90px -45px rgba(20,20,20,.45)">
+              <form id="register-form">
+                <div id="register-error" class="alert-error" style="display:none"></div>
+                <div class="mb-3">
+                  <h2 class="h2 fw-semibold text-gray-900">Create account</h2>
+                  <p class="text-sm text-muted">Continue to your dashboard and keep track of every report in one place.</p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="register-username">Username</label>
+                  <input class="form-input" type="text" id="register-username" name="username" placeholder="johndoe" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="register-email">Email</label>
+                  <input class="form-input" type="email" id="register-email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="register-password">Password</label>
+                  <input class="form-input" type="password" id="register-password" name="password" placeholder="********" required minlength="6" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="register-confirm-password">Confirm Password</label>
+                  <input class="form-input" type="password" id="register-confirm-password" name="confirmPassword" placeholder="********" required minlength="6" />
+                </div>
+                <button type="submit" class="btn btn-pill btn-primary-custom w-100" id="register-btn">Create Account</button>
+              </form>
+              <p class="mt-4 text-center text-sm text-muted">
+                Already have an account? <a href="/login" data-nav="/login" class="fw-medium text-dark text-decoration-none" onclick="event.preventDefault();window.LostFound.navigateTo('/login')">Sign in</a>
+              </p>
+            </div>
+            <p class="mt-4 text-center">
+              <button class="btn btn-link p-0 text-muted text-sm" data-nav="/" onclick="window.LostFound.navigateTo('/')">Back to home</button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    window.LostFound.registerRoutes({
+      '/': { pageId: 'page-landing', init() {} },
+      '/login': { pageId: 'page-login', init() {} },
+      '/register': { pageId: 'page-register', init() {} },
+      '/dashboard': { pageId: 'page-dashboard', init() {} },
+      '/404': { pageId: 'page-404', init() {} }
+    });
+    if (window.LostFound.isAuthenticated()) {
+      window.LostFound.navigateTo('/dashboard');
+    }
+    document.getElementById('register-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const username = document.getElementById('register-username').value.trim();
+      const email = document.getElementById('register-email').value.trim();
+      const password = document.getElementById('register-password').value;
+      const confirm = document.getElementById('register-confirm-password').value;
+      const errEl = document.getElementById('register-error');
+      const btn = document.getElementById('register-btn');
+      errEl.style.display = 'none';
+
+      if (password !== confirm) {
+        errEl.textContent = 'Passwords do not match';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner spinner-dark me-2"></span>Creating account...';
+        const result = await window.LostFound.register(username, email, password);
+        window.LostFound.navigateTo('/login?email=' + encodeURIComponent(email) + '&message=' + encodeURIComponent('Account created successfully. Please sign in to continue.'));
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>
